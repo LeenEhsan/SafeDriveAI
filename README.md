@@ -6,6 +6,8 @@ A real-time system that watches the driver through a camera, detects signs of fa
 
 ![Report of a test session](docs/session-report.png)
 
+**[Watch the demo video](https://github.com/LaylaKamal/SafeDriveAI/blob/main/media/demo.mov)**
+
 ## Features
 
 - **Fatigue detection:** eye closure, yawning and head drop, measured from face landmarks
