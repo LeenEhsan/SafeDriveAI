@@ -1,104 +1,77 @@
-# SafeDriveAI
+# SafeDriveAI: Driver Drowsiness Detection
 
-SafeDriveAI is an AI-powered driver drowsiness detection system that monitors the driver's face in real time using computer vision and generates smart alerts when fatigue signs are detected.
+[![Tests](https://github.com/LeenEhsan/SafeDriveAI/actions/workflows/tests.yml/badge.svg)](https://github.com/LeenEhsan/SafeDriveAI/actions/workflows/tests.yml)
 
-The system analyzes:
+A real-time system that watches the driver through a camera, detects signs of fatigue and gives an alert before the situation becomes dangerous.
 
-- Eye closure
-- Yawning
-- Head drop
-- Alertness score
-- Risk level
+![Report of a test session](docs/session-report.png)
 
-It also provides:
+## Features
 
-- Live monitoring dashboard
-- Session logging
-- Final trip report
-- Smart visual and audio alerts
+- **Fatigue detection:** eye closure, yawning and head drop, measured from face landmarks
+- **Alertness score:** a 0 to 100 score with a Safe, Low, Medium or High risk level
+- **Alerts:** on-screen messages, sounds and a voice assistant that checks on the driver
+- **Live dashboard:** camera feed, current risk and detected events
+- **Trip reports:** a summary of every session with a recommendation
 
----
+![Dashboard before a session starts](docs/dashboard.png)
 
-## Project Idea
+## How it works
 
-Driver fatigue and drowsiness are among the leading causes of road accidents, especially during long-distance driving. SafeDriveAI addresses this problem by using AI and computer vision to monitor the driver's state in real time and warn them before the situation becomes dangerous.
+1. OpenCV reads each camera frame, and MediaPipe finds the face landmarks.
+2. The eye aspect ratio shows whether the eyes are closed. The limit adapts to each driver, and a short blink is ignored.
+3. The mouth aspect ratio shows yawning, and the nose and chin positions show a head drop.
+4. Each sign lowers the alertness score, and signs that appear together lower it further.
+5. Flask sends the result to the dashboard and saves the session report.
 
----
+## Tech stack
 
-## Main Features
+| Layer | Tools |
+|---|---|
+| Computer vision | MediaPipe, OpenCV, NumPy |
+| Backend | Python, Flask |
+| Frontend | HTML, CSS, JavaScript, Web Speech API |
 
-- Real-time camera feed
-- Face and landmark detection using MediaPipe
-- Eye closure detection
-- Yawn detection
-- Head drop detection
-- Alertness score calculation
-- Risk level classification
-- Audio alert system
-- Session summary and final report generation
+## Run locally
 
----
-
-## Tech Stack
-
-### Frontend
-
-- HTML
-- CSS
-- JavaScript
-
-### Backend
-
-- Python
-- Flask
-
-### AI / Computer Vision
-
-- OpenCV
-- MediaPipe
-- NumPy
-
----
-
-## Project Structure
+You need Python 3.9 to 3.12 and a webcam.
 
 ```bash
-SafeDriveAI/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-│
-├── data/
-│   ├── sessions.json
-│   └── reports/
-│
-├── templates/
-│   ├── index.html
-│   └── report.html
-│
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   └── app.js
-│   ├── sounds/
-│   │   ├── alert.wav
-│   │   └── warning.wav
-│   └── images/
-│       └── logo.png
-│
-└── vision/
-    ├── __init__.py
-    ├── camera.py
-    ├── detector_manager.py
-    ├── eye_detection.py
-    ├── face_mesh.py
-    ├── fatigue_score.py
-    ├── head_pose.py
-    ├── landmarks.py
-    ├── yawn_detection.py
-    ├── face_landmarker.task
-    ├── OUTPUT_SPEC.md
-    └── README.md
+git clone https://github.com/LeenEhsan/SafeDriveAI.git
+cd SafeDriveAI
+pip install -r requirements.txt
+python app.py
 ```
+
+Open http://127.0.0.1:5000 and start a session. The voice assistant needs a browser with speech recognition, such as Chrome.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests cover the eye, yawn and head checks, the alertness score, sessions and reports. They need no camera, and run on GitHub for every push.
+
+## Project structure
+
+```text
+app.py      Flask app, sessions and reports
+vision/     Face landmarks, fatigue checks and alertness score
+templates/  Dashboard and report pages
+static/     Styles, scripts and sounds
+tests/      Automated tests
+```
+
+## Current limitations
+
+- This is a prototype and has not been validated for use in real vehicles.
+- Detection depends on lighting, camera angle and a clear view of the face.
+
+## Team
+
+- [Layla Kamal](https://github.com/LaylaKamal): vision module and detection logic
+- [Leen Alsulimani](https://github.com/LeenEhsan): Flask app, dashboard, trip reports and fatigue detection improvements
+
+See [CHANGELOG.md](CHANGELOG.md) for the project history.
